@@ -1,13 +1,21 @@
 ---
 sidebar_position: 1
+description: Get started with Cenit Cloud, Docker Compose, data modeling, workflows, and API v3.
 ---
 
-# Tutorial Intro
+# Cenit documentation
 
-Let's discover **Cenit IO in less than 30 minutes**.
+Cenit is an open-source integration platform. Define data types from schemas, normalize records from different systems, automate flows, and expose the results through API v3. Each tenant has its own integration configuration and records.
 
-**Cenit IO** is a 100% open source integration Platform (iPaaS) that is modern, powerful, yet hackable to the core, ready to use in the cloud [Cenit IO-Integration Platform as a Service](https://app.cenit.io) or on-premises. It has been designed to solve unique integration needs, orchestrates data flows that may involve different types of authentication methods, protocols, and data formats. All of these features enable Cenit to support a wide range of integration use cases. It is particularly valuable to embrace a pervasive integration approach.
+## Get started
 
-![cenit_io](https://user-images.githubusercontent.com/4213488/150586701-53545c9b-b4f9-497f-9782-ef6a19715ecd.svg)
+- [Run Cenit locally](./installation/installation.md) with Docker Compose and the published images.
+- [Sign in to Cenit Cloud](./registration.md) to start in a hosted tenant.
+- [Follow the order integration](./basic_integration.md) to see how three input formats become one queryable data type.
+- [Use the API v3 reference](./gateway/api_v3.md) to query records or submit a flow.
 
-For an overview about how to orchestrate a basic integration in Cenit, you should read the [Basic Integration](basic_integration.md) section.
+## Which version does this guide cover?
+
+The installation guide uses the published Docker images. Pages marked **Development** cover capabilities from the development branch or a source checkout. Check the image tag or Git revision of your deployment before applying development instructions. Menus depend on the UI version, enabled apps, tenant role, and permissions.
+
+Use the [learning path](./learning_path.md) to find the guides for modeling, workflow design, and operations.

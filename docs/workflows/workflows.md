@@ -2,26 +2,42 @@
 sidebar_position: 1
 ---
 
-# Workflows
+# Workflow
 
-In a [Basic Integration](basic_integration.md), where you want to send data from a system A to a system B, you  need to obtain data from the System A and save it in Cenit. Later, those records of type A, will be mapped to records of type B, where B is a valid data type for the System B. 
+## Current menu includes
 
-In order to implement that integration in Cenit, we must define 3 processes called [Flows](workflows/flows.md): 
+- Flows
+- Notification Flows
+- Data Events
+- Schedulers
+- Hooks
 
-- the [Import Flow](workflows/import_flows.md), that converts data from System A to an appropiate data type in Cenit,
+## What workflow controls
 
-- the [Converter Flow](workflows/converter_flows.md), that converts the data stored in Cenit from System A to the appropriate data type for System B, 
+- Execution orchestration for import, conversion, and export.
+- Triggering strategy (event-driven or time-based).
+- Operational execution boundaries for business processes.
 
-- the [Export Flow](workflows/export_flows.md), that exports data of data type B stored in Cenit to System B. 
+## Execution model
 
-Each type of workflow needs some elements to be defined, to be able to fulfill the mission that is destined for it: [connections](gateway/connection.md), [authorizations](security/authorization_definition.md), [transformations](transformations/transformations.md) , [algorithms](compute/algorithms.md) and [data types](data/data.md).
+- Flows define the processing pipeline.
+- Data Events react to record lifecycle changes.
+- Schedulers trigger execution based on time rules.
+- Notification Flows handle communication-oriented scenarios.
+- Hooks provide integration trigger points and callback handling.
 
-These conveniently defined elements make up the structure of a flow. 
+## Start here
 
-Each flow is executed manually or in a controlled way by means of [Data Events](workflows/data_events.md) or [Schedulers](workflows/schedulers.md). 
+- [Flows](./flows.md)
+- [Import Flows](./import_flows.md)
+- [Converter Flows](./converter_flows.md)
+- [Export Flows](./export_flows.md)
+- [Data Events](./data_events.md)
+- [Schedulers](./schedulers.md)
+- [Notification Flows](./notification_flows.md)
 
-Another way to configure a flow is by using a [Notification Flow](workflows/notification_flows_.md).
+## Design guidance
 
-The figure bellow shows the Workflow Menu. 
-
-![Nuevo Menu Workflow](https://user-images.githubusercontent.com/99367633/162025734-4f6bd241-e7d6-4b8d-bec7-9006cfd1c760.png)
+- Prefer explicit trigger design over ad-hoc manual runs.
+- Keep flow purpose narrow and composable.
+- Use monitors to validate execution behavior in production.

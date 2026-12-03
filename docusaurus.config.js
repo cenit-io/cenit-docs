@@ -1,18 +1,22 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const { themes: prismThemes } = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Cenit IO - Docs',
+  title: 'Cenit Documentation',
   staticDirectories: ['public', 'static'],
-  tagline: 'Open iPaaS',
+  tagline: 'Connect systems, transform records, and automate workflows.',
   url: 'https://docs.cenit.io',
   baseUrl: '/',
-  onBrokenLinks: 'ignore', //'throw',
-  onBrokenMarkdownLinks: 'warn',
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'throw',
+    },
+  },
   favicon: 'img/favicon.svg',
   organizationName: 'cenit-io', // Usually your GitHub org/user name.
   projectName: 'cenit-docs', // Usually your repo name.
@@ -26,10 +30,7 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           editUrl: 'https://github.com/cenit-io/cenit-docs/edit/master/',
         },
-        blog: {
-          showReadingTime: true,
-          editUrl: 'https://github.com/cenit-io/cenit-docs/edit/master/',
-        },
+        blog: false,
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
@@ -41,13 +42,7 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       navbar: {
-        title: 'Cenit I0 - Docs',
-        // logo: {
-        //   alt: 'Cenit I0 - Docs Logo',
-        //   src: 'img/logo2.svg',
-        //   width: 28,
-        //   // height: 32,
-        // },
+        title: 'Cenit Documentation',
         items: [
           {
             type: 'doc',
@@ -55,7 +50,6 @@ const config = {
             position: 'left',
             label: 'Tutorial',
           },
-          // { to: '/blog', label: 'Blog', position: 'left' },
           {
             href: 'https://github.com/cenit-io/cenit-docs',
             label: 'GitHub',
@@ -121,8 +115,8 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} Cenit IO, LLC.`,
       },
       prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
+        theme: prismThemes.github,
+        darkTheme: prismThemes.dracula,
       },
     }),
 };

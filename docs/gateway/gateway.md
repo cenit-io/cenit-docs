@@ -1,14 +1,11 @@
 ---
 sidebar_position: 1
-
 ---
 
 # Gateway
 
-The Import Flow gets information from an API as well as the Export Flow sends data to another API. For communicating with those APIs, Cenit needs to know where to send the request, that is, the API base URL and one of its methods. The API URL and the method make up the endpoint,  the whole URL where the request is sent. Besides, a flow should ask for permission to access that resource. The [Security Section](security/security.md) explains  how to configure all the elements related to the authorization process.
+Gateway resources configure communication with external systems. A [connection](./connection.md) holds the base URL and shared settings. A [resource path](./resource_paths.md) supplies the HTTP method and path. [Security](../security/security.md) configures the credentials a request uses.
 
-This section explains how Cenit makes possible the communication with other APIs by configuring [Connections](gateway/connection.md) and [Resource Paths](gateway/resource_paths.md).
+For email delivery, configure an [SMTP provider](./smtp_providers.md) and the corresponding [email channel](./email_channels.md). Some UI versions also expose [API Specs](./api_specs.md) for importing an OpenAPI definition.
 
-The Gateway Menu allows to define all the elements related to the communication between Cenit and other APIs.
-
-![Menu Gateway](https://user-images.githubusercontent.com/99367633/159986268-35f45334-2abe-451a-a509-79fa260c02bc.png)
+For requests made **to Cenit**, use the [API v3 reference](./api_v3.md).

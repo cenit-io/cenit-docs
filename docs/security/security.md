@@ -1,21 +1,34 @@
 ---
 sidebar_position: 1
-
 ---
 
 # Security
 
-The Security Menu allows to define all the elements related to permissions.
+## Current menu includes
 
-![Security Menu](https://user-images.githubusercontent.com/99367633/160885428-634bfb3f-e79a-41fd-aab3-a0d61bf5bdaa.png)
+- Authorization Clients
+- Authorization Providers
+- Authorizations
+- Access Grant
+- OAuth 2.0 Scopes
 
-If you need to access Cenit from other system, you should read:
+## Security model
 
-- [Authorization Concepts in Cenit](security/authorization_concepts.md)
+- Providers define auth server behavior and token endpoints.
+- Clients define app credentials and provider association.
+- Authorizations define runtime access configuration used by flows.
+- Access grants and scopes define delegated-access boundaries.
 
-If you want to know how to get access when communicating a Cenit flow with other API, you should read:
+## Related pages
 
-- [Authorization with OAuth 2.0](security/authorization.md)
-- [Authorization Definition](security/authorization_definition.md)
-- [Authorization Clients](security/authorization_clients.md)
-- [Authorization Providers](security/authorization_providers.md)
+- [Authorization Concepts](./authorization_concepts.md)
+- [Authorization with OAuth 2.0](./authorization.md)
+- [Authorization Definition](./authorization_definition.md)
+- [Authorization Clients](./authorization_clients.md)
+- [Authorization Providers](./authorization_providers.md)
+
+## Design guidance
+
+- Keep credentials scoped to the minimum required resources.
+- Prefer explicit provider/client separation for maintainability.
+- Align scope definitions with integration least-privilege requirements.

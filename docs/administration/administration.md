@@ -1,10 +1,9 @@
 ---
 sidebar_position: 1
-
 ---
 
 # Administration
 
-The Administration Menu allows you to manage different elements in Cenit, such as  [Tenants](administration/tenants.md). The options in this menu may vary accordingly to the user's role.
+Use **Administration → Tenants** to find or manage a [tenant](./tenants.md). Platform administrators may also have access to users, roles, active tenants, broker consumers, delayed messages, and system reports. The options depend on the UI revision and the signed-in user's privileges.
 
-![image](https://user-images.githubusercontent.com/54523080/173959648-4343d5d0-39d7-46ef-99a2-141d1aa0155e.png)
+To troubleshoot a tenant integration, start with [Monitors](../monitors/monitors.md) in that tenant. Use [Configuration](../configuration/configuration.md) to locate settings that affect resource names, flows, or file storage.
