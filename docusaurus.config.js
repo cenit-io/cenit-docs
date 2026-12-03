@@ -8,8 +8,8 @@ const config = {
   title: 'Cenit Documentation',
   staticDirectories: ['public', 'static'],
   tagline: 'Connect systems, transform records, and automate workflows.',
-  url: 'https://docs.cenit.io',
-  baseUrl: '/',
+  url: 'https://cenit-io.github.io',
+  baseUrl: '/cenit-docs/',
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   markdown: {
@@ -19,7 +19,10 @@ const config = {
   },
   favicon: 'img/favicon.svg',
   organizationName: 'cenit-io', // Usually your GitHub org/user name.
-  projectName: 'cenit-docs', // Usually your repo name.
+  projectName: 'cenit-docs',
+  plugins: [
+    ['@cmfcmf/docusaurus-search-local', { indexBlog: false }],
+  ],
 
   presets: [
     [
@@ -41,14 +44,33 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      colorMode: { respectPrefersColorScheme: true },
       navbar: {
-        title: 'Cenit Documentation',
+        title: 'Cenit',
         items: [
           {
-            type: 'doc',
-            docId: 'intro',
+            to: '/docs/intro',
+            exact: true,
             position: 'left',
-            label: 'Tutorial',
+            label: 'Get started',
+          },
+          {
+            to: '/docs/workflows/',
+            exact: true,
+            position: 'left',
+            label: 'Build',
+          },
+          {
+            to: '/docs/monitors/troubleshoot',
+            exact: true,
+            position: 'left',
+            label: 'Operate',
+          },
+          {
+            to: '/docs/gateway/api_v3',
+            exact: true,
+            position: 'left',
+            label: 'API v3',
           },
           {
             href: 'https://github.com/cenit-io/cenit-docs',
@@ -61,54 +83,26 @@ const config = {
         style: 'light',
         links: [
           {
-            title: 'Docs',
+            title: 'Documentation',
             items: [
-              {
-                label: 'Tutorial',
-                to: '/docs/intro',
-              },
-              {
-                label: 'Roadmap',
-                href: 'https://cenit.frill.co/roadmap',
-              },
-              {
-                label: 'Terms of Service',
-                to: '/docs/terms',
-              },
+              { label: 'Orders tutorial', to: '/docs/basic_integration' },
+              { label: 'API v3', to: '/docs/gateway/api_v3' },
+              { label: 'Troubleshooting', to: '/docs/monitors/troubleshoot' },
             ],
           },
           {
-            title: 'Community',
+            title: 'Project',
             items: [
-              {
-                label: 'LinkedIn',
-                href: 'https://www.linkedin.com/company/cenit-io/',
-              },
-              {
-                label: 'Slack',
-                href: 'https://join.slack.com/t/cenitio/shared_invite/zt-1fm5s30pw-DoslIbTLHCQ1ln3tDzeKGg',
-              },
-              {
-                label: 'Youtube',
-                href: 'https://www.youtube.com/c/CenitIO',
-              },
+              { label: 'Cenit source', href: 'https://github.com/cenit-io/cenit' },
+              { label: 'UI source', href: 'https://github.com/cenit-io/ui' },
+              { label: 'Archived service notice', to: '/docs/terms' },
             ],
           },
           {
-            title: 'More',
+            title: 'Report an issue',
             items: [
-              {
-                href: 'https://cenit.frill.co/b/6m4lrkv4/feature-ideas',
-                label: 'Feature ideas',
-              },
-              {
-                label: 'Suggest a feature',
-                href: 'https://github.com/cenit-io/cenit/issues/new?assignees=&labels=&template=feature_request.md&title=',
-              },
-              {
-                label: 'Report an issue',
-                href: 'https://github.com/cenit-io/cenit/issues/new?assignees=&labels=&template=bug_report.md&title=',
-              },
+              { label: 'Documentation', href: 'https://github.com/cenit-io/cenit-docs/issues' },
+              { label: 'Cenit platform', href: 'https://github.com/cenit-io/cenit/issues' },
             ],
           },
         ],

@@ -1,21 +1,25 @@
 ---
 sidebar_position: 1
-description: Get started with Cenit Cloud, Docker Compose, data modeling, workflows, and API v3.
+description: Find the right starting point for building, running, or calling a Cenit integration.
 ---
 
-# Cenit documentation
+# Get started with Cenit
 
-Cenit is an open-source integration platform. Define data types from schemas, normalize records from different systems, automate flows, and expose the results through API v3. Each tenant has its own integration configuration and records.
+Cenit is an open-source integration platform. An integration in Cenit typically defines a schema, maps incoming data to that schema, and runs a flow to store or send the result. The API can expose the resulting records to other systems.
 
-## Get started
+If you build integrations and are new to Cenit, start with the [orders tutorial](./basic_integration.md). It follows three input formats through one data model, then queries the result through the API.
 
-- [Run Cenit locally](./installation/installation.md) with Docker Compose and the published images.
-- [Sign in to Cenit Cloud](./registration.md) to start in a hosted tenant.
-- [Follow the order integration](./basic_integration.md) to see how three input formats become one queryable data type.
-- [Use the API v3 reference](./gateway/api_v3.md) to query records or submit a flow.
+| Your goal | Start here |
+| --- | --- |
+| Start a local instance and sign in | [Run Cenit with Docker Compose](./installation/installation.md) |
+| Choose a data type, mapping, and trigger | [Build an integration](./workflows/workflows.md) |
+| Decide how to handle polling, events, or outbound delivery | [Integration use cases](./learning_path.md) |
+| Diagnose a run that failed or produced no result | [Troubleshoot an integration](./monitors/troubleshoot.md) |
+| Find API paths, headers, or response codes | [API v3 reference](./gateway/api_v3.md) |
+| Understand how the tenant, API, and worker fit together | [How Cenit runs an integration](./platform_model.md) |
 
 ## Which version does this guide cover?
 
-The installation guide uses the published Docker images. Pages marked **Development** cover capabilities from the development branch or a source checkout. Check the image tag or Git revision of your deployment before applying development instructions. Menus depend on the UI version, enabled apps, tenant role, and permissions.
+The Docker Compose quickstart uses the published images. Guides marked **Development** name the source or image required for their examples. Menu entries depend on the UI build, enabled applications, and tenant permissions.
 
-Use the [learning path](./learning_path.md) to find the guides for modeling, workflow design, and operations.
+For an existing hosted instance, ask its operator for the sign-in URL and the tenant you should use. [Sign in to an existing instance](./registration.md)

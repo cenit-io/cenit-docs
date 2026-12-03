@@ -4,23 +4,13 @@ sidebar_position: 1
 
 # Monitors
 
-## Current menu includes
+Use the view that matches the evidence you have.
 
-- Traces
-- System Notifications
-- Tasks
-- Storage
+| You have | Open |
+| --- | --- |
+| A flow name, execution time, or task ID | [Tasks](./tasks.md) to check execution state and attempts. |
+| An error message or warning | [System notifications](./system_notifications.md) to find related messages and attachments. |
+| A record or operation that needs closer inspection | [Traces](./traces.md) where the deployment exposes them. |
+| A filename or missing attachment | [Storage](./storage.md) to identify the file and owning record. |
 
-## Operational role
-
-- Traces: execution-level debugging and inspection.
-- System Notifications: platform and execution feedback.
-- Tasks: asynchronous job status and lifecycle.
-- Storage: storage-oriented operational checks.
-
-## Related pages
-
-- [Traces](./traces.md)
-- [System Notifications](./system_notifications.md)
-- [Tasks](./tasks.md)
-- [Storage](./storage.md)
+Follow [Troubleshoot an integration](./troubleshoot.md) if you need to start with a symptom.

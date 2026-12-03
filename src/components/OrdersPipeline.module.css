@@ -1,0 +1,62 @@
+.pipeline {
+  background: #141e37;
+  border: 1px solid #415274;
+  border-radius: 1rem;
+  color: #f5f7ff;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.sources,
+.stages {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sources {
+  color: #c3d4ff;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.sources li {
+  align-content: center;
+  background: #233252;
+  border: 1px solid #405679;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.25rem;
+}
+
+.stages {
+  margin: 1rem 0;
+}
+
+.stages li {
+  border-top: 2px solid #87a7ff;
+  padding: 0.55rem 0.15rem 0;
+}
+
+.stages span,
+.pipeline figcaption span {
+  color: #c3d4ff;
+  display: block;
+  font-size: 0.83rem;
+}
+
+.pipeline figcaption {
+  border-top: 1px solid #415274;
+  padding-top: 0.8rem;
+}
+
+:global(.markdown) .pipeline {
+  margin-block: 1.25rem;
+}
+
+.pipeline .sources > li,
+.pipeline .stages > li {
+  margin: 0;
+}

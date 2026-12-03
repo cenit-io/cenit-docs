@@ -4,21 +4,12 @@ sidebar_position: 2
 
 # Authorization with OAuth 2.0
 
-## Runtime model
+Use this workflow when Cenit calls a service that issues OAuth 2.0 tokens. Register the application with that service and use its published grant type, redirect rules, and scopes.
 
-- Provider defines OAuth endpoints and token behavior.
-- Client defines credential identity.
-- Authorization binds runtime access settings used by flows.
+1. Create an [authorization provider](./authorization_providers.md) with the service's authorization and token endpoints.
+2. Create an [authorization client](./authorization_clients.md) for the registered application using that provider.
+3. Create an [authorization definition](./authorization_definition.md) that uses the client and the scopes required by the flow.
+4. Attach the authorization to the connection or flow that makes the request. Complete the provider's authorization step where required.
+5. Test one intended operation using the target tenant. Check the provider response and the Cenit task before enabling a trigger.
 
-## Typical sequence
-
-1. Define provider.
-2. Define client linked to provider.
-3. Define authorization linked to client.
-4. Reference authorization from flow or connection runtime.
-
-## Related pages
-
-- [Authorization Definition](./authorization_definition.md)
-- [Authorization Clients](./authorization_clients.md)
-- [Authorization Providers](./authorization_providers.md)
+If the request fails, distinguish a provider rejecting the token from Cenit rejecting the incoming call that submitted the flow. [Troubleshoot an integration](../monitors/troubleshoot.md)

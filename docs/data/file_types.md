@@ -4,25 +4,12 @@ sidebar_position: 3
 
 # File Types
 
-## When to use file types
+A file type stores file payloads as records. Use it when an integration needs the original CSV, PDF, image, or archive. Choose a [document type](./document_types.md) when consumers need to filter business fields inside that file.
 
-- Non-JSON payloads
-- Attachments (images, PDFs, archives)
-- File validation and lifecycle management workflows
+For example, store a supplier CSV as a file and associate it with the import that reads it. Store the extracted products in a separate document type with fields such as SKU and quantity.
 
-## Core behavior
+## Verify a file type
 
-- Files are stored as records.
-- Optional schema/validation rules can be applied.
-- File records can be processed by workflows like any other data resource.
+In **Data → File Types**, open the type and its records. Upload a representative file using the actions available in your deployment. Check the recorded name and content type and retrieve the file to confirm its contents. If an attached flow consumes it, compare the task and output with the expected records.
 
-## Design guidance
-
-- Keep file metadata and business metadata explicitly separated.
-- Validate file type and size where ingestion is external-facing.
-- Use monitors to track failed file-processing tasks.
-
-## Related pages
-
-- [Document Types](./document_types.md)
-- [Workflow](../workflows/workflows.md)
+Use [Storage](../monitors/storage.md) to investigate a missing attachment or inaccessible file after ingestion.

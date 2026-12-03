@@ -4,26 +4,13 @@ sidebar_position: 2
 
 # Connections
 
-## What a connection contains
+A connection holds an external service's base URL and any shared request settings. Reuse one connection across operations that use the same host and credentials.
 
-- Base URL
-- Shared headers/parameters
-- Optional authorization linkage
+## Configure a supplier connection
 
-## How connections are used
+1. In **Gateway → Connections**, create a connection for your tenant. Give it a namespace and name that identify the supplier.
+2. Set the base URL from the supplier's contract. For example, use `https://supplier.example` as the host for a catalog integration.
+3. Add shared headers or parameters and attach the required authorization where supported. Keep credentials in the corresponding authorization resource.
+4. Use the connection with the supplier [resource path](./resource_paths.md) in a test flow and verify the resolved URL and HTTP response.
 
-- A connection provides the base endpoint context.
-- A Resource Path provides operation-specific method/path details.
-- Flow runtime combines both for final request dispatch.
-
-## Design guidance
-
-- Keep connections reusable across related resource paths.
-- Avoid hardcoding operation-specific path logic in connection settings.
-- Use connection roles where multiple connections are valid in one namespace.
-
-## Related pages
-
-- [Gateway](./gateway.md)
-- [Resource Paths](./resource_paths.md)
-- [Security](../security/security.md)
+Use a separate connection for the same supplier's sandbox if it has a different host or credentials. A connection role can select the connections a flow can use.

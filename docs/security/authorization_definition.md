@@ -4,21 +4,6 @@ sidebar_position: 3
 
 # Authorization Definition
 
-## What an authorization links
+An authorization supplies access for a configured integration. For OAuth 2.0, choose the [client](./authorization_clients.md) and scopes needed by the external operation. The client connects the authorization to its provider and identity.
 
-- One authorization client
-- Provider-driven token behavior
-- Optional scope/access constraints
-
-## Setup checklist
-
-1. Verify provider exists.
-2. Verify client exists and is correctly scoped.
-3. Create authorization and assign required scopes.
-4. Reference authorization in integration execution resources.
-
-## Related pages
-
-- [Authorization](./authorization.md)
-- [Authorization Clients](./authorization_clients.md)
-- [Gateway Connections](../gateway/connection.md)
+Bind the authorization to the connection or flow where it applies. Test an operation the external service should allow and inspect its result. For example, test a read-only catalog authorization with the catalog fetch before attaching it to a scheduled import. [Connect external services](../gateway/gateway.md)

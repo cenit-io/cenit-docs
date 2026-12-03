@@ -1,44 +1,59 @@
 import React from 'react';
-import clsx from 'clsx';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import OrdersPipeline from '../components/OrdersPipeline';
 import styles from './index.module.css';
-import HomepageFeatures from '../components/HomepageFeatures';
 
-function HomepageHeader() {
-  const { siteConfig } = useDocusaurusContext();
-  return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className="container">
-        <h1 className="hero__title">{siteConfig.title}</h1>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--secondary button--lg"
-            to="/docs/intro">
-            Explore the documentation
-          </Link>
-          <Link
-            className="button button--outline button--secondary button--lg"
-            to="/docs/installation">
-            Run Cenit locally
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
+const readerPaths = [
+  {
+    title: 'Set up Cenit',
+    description: 'Start the UI and API with Docker Compose and sign in to a local tenant.',
+    to: '/docs/installation/',
+  },
+  {
+    title: 'Build an integration',
+    description: 'Choose a data type, transformation, and trigger for the job.',
+    to: '/docs/workflows/',
+  },
+  {
+    title: 'Operate Cenit',
+    description: 'Trace a run, diagnose a failure, and verify a retry.',
+    to: '/docs/monitors/troubleshoot',
+  },
+  {
+    title: 'Look up API v3',
+    description: 'Find request paths, authentication, response shapes, and status codes.',
+    to: '/docs/gateway/api_v3',
+  },
+];
 
 export default function Home() {
-  const { siteConfig } = useDocusaurusContext();
   return (
-    <Layout
-      title="Get started"
-      description={siteConfig.tagline}>
-      <HomepageHeader />
-      <main>
-        <HomepageFeatures />
+    <Layout title="Documentation" description="Build and run integrations with Cenit.">
+      <header className={styles.hero}>
+        <div className={`container ${styles.heroContent}`}>
+          <div>
+            <h1>Cenit documentation</h1>
+            <p>Connect systems, transform records, and run integrations you can verify.</p>
+            <Link className="button button--secondary button--lg" to="/docs/basic_integration">
+              Follow the orders tutorial
+            </Link>
+          </div>
+          <OrdersPipeline />
+        </div>
+      </header>
+      <main className={`container ${styles.paths}`}>
+        <h2>Find your starting point</h2>
+        <ul className={styles.cards}>
+          {readerPaths.map(({ title, description, to }) => (
+            <li key={to}>
+              <Link to={to} className={styles.card}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </main>
     </Layout>
   );

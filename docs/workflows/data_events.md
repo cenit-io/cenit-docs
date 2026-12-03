@@ -4,19 +4,12 @@ sidebar_position: 6
 
 # Data Events
 
-## Event model
+A data event observes creation or changes on one data type. When the record matches the trigger, Cenit submits active flows that reference the event. The event can use field conditions or an evaluator algorithm.
 
-- Data type scope
-- Lifecycle trigger conditions
-- Optional evaluator logic for advanced conditions
+## Trigger work when a record becomes ready
 
-## Typical use cases
+Suppose an export should start when an order changes to `ready`. Configure the event on the order data type and match the change to that status. Set the flow to use **Event source** when it should process the record that caused the event.
 
-- Trigger conversion when source records are created or updated.
-- Trigger export when target records become ready.
+Test a matching change on one record and check the submitted task. Then change an unrelated field and confirm that the flow does not run again. Use a transition condition when the operation should run only when the order becomes ready.
 
-## Design guidance
-
-- Keep trigger conditions explicit.
-- Use evaluator algorithms only for genuinely complex conditions.
-- Avoid overly broad events that create noisy execution churn.
+For an algorithm evaluator, use one parameter for the current record or two for the current and previous records. Check the evaluation errors in [system notifications](../monitors/system_notifications.md).
