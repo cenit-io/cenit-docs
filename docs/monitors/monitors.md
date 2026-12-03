@@ -1,10 +1,26 @@
 ---
 sidebar_position: 1
-
 ---
 
 # Monitors
 
-The Monitors Menu allows to get feedback about the processes you have conducted  in Cenit. By accessing this menu, you can get information about [System Notifications](monitors/system_notifications.md) and [Tasks](monitors/tasks.md).
+## Current menu includes
 
-![monitors](https://user-images.githubusercontent.com/54523080/153075147-87e7d4a7-be48-4c60-a1d9-023c19ee1219.png)
+- Traces
+- System Notifications
+- Tasks
+- Storage
+
+## Operational role
+
+- Traces: execution-level debugging and inspection.
+- System Notifications: platform and execution feedback.
+- Tasks: asynchronous job status and lifecycle.
+- Storage: storage-oriented operational checks.
+
+## Related pages
+
+- [Traces](./traces.md)
+- [System Notifications](./system_notifications.md)
+- [Tasks](./tasks.md)
+- [Storage](./storage.md)

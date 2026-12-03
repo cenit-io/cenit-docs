@@ -17,7 +17,12 @@ function HomepageHeader() {
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro">
-            Cenit IO Tutorial - 30min ⏱️
+            Explore the documentation
+          </Link>
+          <Link
+            className="button button--outline button--secondary button--lg"
+            to="/docs/installation">
+            Run Cenit locally
           </Link>
         </div>
       </div>
@@ -29,8 +34,8 @@ export default function Home() {
   const { siteConfig } = useDocusaurusContext();
   return (
     <Layout
-      title={`${siteConfig.title}`}
-      description="Multitenant Open iPaaS">
+      title="Get started"
+      description={siteConfig.tagline}>
       <HomepageHeader />
       <main>
         <HomepageFeatures />

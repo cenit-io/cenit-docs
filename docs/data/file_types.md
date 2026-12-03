@@ -1,24 +1,28 @@
 ---
 sidebar_position: 3
-
 ---
 
 # File Types
 
-Sometimes the information gotten from an API contains files, such as images, pdf, etc. That info can't be represented using the JSON format.  When dealing with files, we can't define the data type as a [Document Type](data/document_types.md),  we need to define a File Type instead.
+## When to use file types
 
-File Types allow to store files as records. Files content can be validated against a schema. If no schema is defined, then the file content can have any structure.
+- Non-JSON payloads
+- Attachments (images, PDFs, archives)
+- File validation and lifecycle management workflows
 
-You can manage file types via CENIT IO API V2. See this API Spec in section [File Types](https://cenit-io.github.io/api-v2-specs/#tag/File-Types)
+## Core behavior
 
-The File Type submenu allows to define new File Types.
+- Files are stored as records.
+- Optional schema/validation rules can be applied.
+- File records can be processed by workflows like any other data resource.
 
-#### Add New File Type
+## Design guidance
 
-For creating a new File Type, click the New button (+) in the [Generic Menu](generic/generic_menu_options_.md) and fill every input field.
+- Keep file metadata and business metadata explicitly separated.
+- Validate file type and size where ingestion is external-facing.
+- Use monitors to track failed file-processing tasks.
 
-![File Types](https://user-images.githubusercontent.com/99367633/160861178-cacebc38-c334-4871-be0f-25d4423eadc1.png)
+## Related pages
 
-![New File Type](https://user-images.githubusercontent.com/99367633/160861745-a9c6e9bd-801a-44de-ad04-17ed3439cfde.png)
-
-Note that creating a File Type is similar to create a Document Type. However, on this case, defining the schema is not mandatory considering sometimes we need to say the data is a png image and we don't need to worry about its structure.
+- [Document Types](./document_types.md)
+- [Workflow](../workflows/workflows.md)

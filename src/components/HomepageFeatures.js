@@ -1,101 +1,118 @@
 import React from 'react';
 import clsx from 'clsx';
 import styles from './HomepageFeatures.module.css';
+import Link from '@docusaurus/Link';
 
 const FeatureList = [
   {
-    title: 'The Platform',
+    title: 'Learning path',
     Svg: require('../../static/img/Cenit_IO_The_platform.svg').default,
+    link: '/docs/learning_path',
     description: (
       <>
-        Multitenant open iPaaS with a modern and powerful engine. Designed to solve unique integrations needs, supporting a wide range of use cases.
+        Set up a tenant, model your data, and verify a workflow.
       </>
     ),
   },
   {
     title: 'Open Source',
     Svg: require('../../static/img/Cenit_IO_Open_source.svg').default,
+    link: 'https://github.com/cenit-io/cenit',
     description: (
       <>
-        Cenit IO is open source and free, and the right place to launch an on-premises Cenit server, that you can modified as needed to build your business. Your code contributions are welcome.
+        Cenit is open source and community-driven. Review source code, contribute, and extend it for your domain.
       </>
     ),
   },
   {
     title: 'Cloud or On-premises',
     Svg: require('../../static/img/Cenit_IO_Cloud_or_local.svg').default,
+    link: '/docs/installation/',
     description: (
       <>
-        It is your choice use our cloud services to move faster and not worry about infrastructure or deploy a Cenit server in your data center with full control to meet your needs..
+        Choose managed cloud speed or self-hosted control, depending on your security and operations requirements.
       </>
     ),
   },
   {
-    title: 'Backendless',
+    title: 'Schema-Driven APIs',
     Svg: require('../../static/img/Cenit_IO_Backendless.svg').default,
+    link: '/docs/gateway/api_v3',
     description: (
       <>
-        New Data Type is created using a JSON Schema, then a complete REST API and a CRUD UI are generated to manage the data.
+        Query document types, update records, and submit flows through API v3.
       </>
     ),
   },
   {
     title: 'Data Integration',
     Svg: require('../../static/img/Cenit_IO_Data_integration.svg').default,
+    link: '/docs/transformations/',
     description: (
       <>
-        Cover data validation, transformation, and mapping. Supported multiple data formats and communication protocols.
+        Transform, map, and validate records across systems using parser, converter, template, and updater models.
       </>
     ),
   },
   {
-    title: 'Routing & orchestrations',
+    title: 'Routing & Orchestration',
     Svg: require('../../static/img/Cenit_IO_Routing_&_orchestrations.svg').default,
+    link: '/docs/workflows/',
     description: (
       <>
-        Setting up multi-step integration flows through atomic functions like connection, transformation, webhook, and flow.
+        Build multi-step, event-driven, and schedule-driven workflows with explicit execution boundaries.
       </>
     ),
   },
   {
-    title: 'Level Visibility',
+    title: 'Sharing Levels',
     Svg: require('../../static/img/Cenit_IO_Shared_resources.svg').default,
+    link: '/docs/integrations/shared_collections',
     description: (
       <>
-        Giving options to share integrations at different openness levels: inside a tenant, to specific tenants, or for everyone.
+        Publish integration assets with controlled visibility at tenant or cross-tenant scope.
       </>
     ),
   },
   {
-    title: 'Integration Services',
+    title: 'Connector Factory',
     Svg: require('../../static/img/Cenit_IO_Integration_services.svg').default,
+    link: '/docs/connector_factory/',
     description: (
       <>
-        Runs cloud service integration for publication and management of APIs to support application and data integration needs.
+        Accelerate connector delivery with generated assets and standardized integration patterns.
       </>
     ),
   },
   {
     title: 'Multi-tenant',
     Svg: require('../../static/img/Cenit_IO_Multi_tenant.svg').default,
+    link: '/docs/administration/tenants',
     description: (
       <>
-        Convenient Onboarding of New Tenants. Each tenant's data is isolated and remains invisible to other tenants.
+        Isolate data and operations by tenant for safer multi-customer and multi-environment setups.
       </>
     ),
   },
 ];
 
-function Feature({ Svg, title, description }) {
+function Feature({ Svg, title, description, link }) {
+  const isExternal = link.startsWith('http');
   return (
-    <div className={clsx('col col--4')}>
-      <div className="text--center">
-        <Svg className={styles.featureSvg} alt={title} />
-      </div>
-      <div className="text--center padding-horiz--md">
-        <h3>{title}</h3>
-        <p>{description}</p>
-      </div>
+    <div className={clsx('col col--4', styles.feature)}>
+      <Link
+        to={link}
+        className={styles.featureLink}
+        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        <div className="text--center">
+          <Svg className={styles.featureSvg} aria-hidden="true" focusable="false" />
+        </div>
+        <div className="text--center padding-horiz--md">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+      </Link>
     </div>
   );
 }
@@ -105,8 +122,8 @@ export default function HomepageFeatures() {
     <section className={styles.features}>
       <div className="container">
         <div className="row">
-          {FeatureList.map((props, idx) => (
-            <Feature key={idx} {...props} />
+          {FeatureList.map((props) => (
+            <Feature key={props.link} {...props} />
           ))}
         </div>
       </div>

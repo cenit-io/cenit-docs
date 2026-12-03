@@ -1,10 +1,14 @@
 ---
 sidebar_position: 1
-
 ---
 
 # Compute
 
-The Compute Menu allows to manage  the elements in Cenit which are directly related to coding. By accessing this menu, you can manage  [Algorithms](compute/algorithms.md), [Snippets](compute/snippets.md) and [Applications](compute/applications.md).
+Use compute resources to define reusable logic or expose tenant-scoped actions.
 
-![compute](https://user-images.githubusercontent.com/54523080/153472915-70202877-83bb-4176-b4a1-b823e5ca8b41.png)
+| Resource | Use it for |
+| --- | --- |
+| [Algorithms](./algorithms.md) | Named logic with declared parameters. |
+| [Snippets](./snippets.md) | Code attached to configurations that use it. |
+| [Applications](./applications.md) | Grouping actions under an application. |
+| [Isolated Ruby](./isolated_ruby.md) | Executing Ruby converters and algorithms on a configured development worker. |
