@@ -52,7 +52,8 @@ curl -fsS -i -X POST \
   "$CENIT_URL/api/v3/setup/data_type/$CONTACT_DATA_TYPE_ID/digest/ingest"
 ```
 
-This example uses a Contacts Data Type with a required `name`. A JSON request
+Use a **JSON Data Type** as the destination for both JSON and XML submissions.
+This example uses a Contacts JSON Data Type with a required `name`. A JSON request
 accepts up to 500 record objects. To import one XML document, send
 `Content-Type: application/xml` and `--data-binary @contact.xml` with a new
 idempotency key. For this type, the document is
@@ -119,10 +120,15 @@ curl -fsS -X POST -H "Authorization: Bearer $CENIT_ADMIN_TOKEN" \
 Store the returned `access_token` immediately. It is shown once. The default
 lifetime is 30 days. Set `token_span` to a positive number of seconds, up to 365 days, to select
 another lifetime. Use `GET .../digest/tokens` to list IDs and expiration dates.
-To rotate, include `rotates_id` in the issuance request. Install the replacement
-in the integration after receiving it. To revoke, use
+For immediate replacement, include `rotates_id` in the issuance request.
+Cenit revokes the old token before returning the replacement. Queued and running
+ingestions check the token that submitted them and can stop if it is revoked.
+
+For a planned cutover, issue a separate token without `rotates_id`. Install it
+and verify that it can perform the integration's operations. Let ingestions
+submitted with the previous token reach a terminal state, then revoke it with
 `DELETE .../digest/token?id=TOKEN_ID`. Use a separate administrator credential
-to manage the integration's token.
+to manage the integration's tokens.
 
 ## Transfer collections and retry tasks
 
