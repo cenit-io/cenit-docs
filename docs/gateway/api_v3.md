@@ -32,6 +32,119 @@ curl -fsS -G \
 
 The list response includes `items`, `count`, and `current_page`. For paginated requests the response includes `total_pages`. Pass page and limit as a JSON object in `X-Query-Options`. To submit JSON, set `Content-Type: application/json`. A validation failure can return HTTP 422. For resource types with asynchronous persistence, HTTP 202 returns an execution to track.
 
+Use `limit=0` to return a count with an empty `items` array. Set `order` to a
+field name, or prefix it with `-` for descending order. To get a record ID
+from a synchronous write, send
+`X-Template-Options: {"viewport":"{id name}"}`.
+
+## Import records asynchronously
+
+Use a Bearer token from an application in the target tenant. Grant `digest` on
+Data Type, `create` on the target records, and `read` on the Data Type and its
+records to poll results.
+
+```bash
+curl -fsS -i -X POST \
+  -H "Authorization: Bearer $CENIT_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: contacts-import-2026-12-03-01' \
+  --data '{"records":[{"name":"Ana"},{},{"name":"Luis"}]}' \
+  "$CENIT_URL/api/v3/setup/data_type/$CONTACT_DATA_TYPE_ID/digest/ingest"
+```
+
+Use a **JSON Data Type** as the destination for both JSON and XML submissions.
+This example uses a Contacts JSON Data Type with a required `name`. A JSON request
+accepts up to 500 record objects. To import one XML document, send
+`Content-Type: application/xml` and `--data-binary @contact.xml` with a new
+idempotency key. For this type, the document is
+`<Contacts><name>Ana</name></Contacts>`. The document must match the Data Type
+schema and omit any DTD. Both formats have a 5 MiB request limit.
+
+A `202` acknowledges the request. Use the relative URL from the `Location`
+header as `RESULT_PATH` and poll it with the same application's token.
+
+```bash
+curl -fsS -H "Authorization: Bearer $CENIT_TOKEN" "$CENIT_URL$RESULT_PATH"
+```
+
+While the status is `pending` or `running`, poll again after a delay.
+`completed` means all records succeeded. `completed_with_errors` includes
+per-record validation errors. `failed` means the job stopped, with any confirmed
+results still available. `needs_review` means a worker interruption left a
+record's write outcome uncertain. Inspect that record before resubmitting it.
+
+Results use zero-based input positions and include the ID for each successful
+record. For the example above, fix the record at position 1 and submit that
+record with a new key. After a timeout, repeat the original request with exactly
+the same body, content type, and key to retrieve its receipt. Reusing the key
+for different content returns `409`. Receipts and keys expire 30 days after
+completion.
+
+## Upload and download a file
+
+Use the ID of a File Data Type in the route. Your application needs digest access
+on File Data Type and create or read permission on the file records.
+
+```bash
+curl -fsS -H "Authorization: Bearer $CENIT_TOKEN" \
+  -F 'file=@sample.csv;type=text/csv' \
+  "$CENIT_URL/api/v3/setup/data_type/$FILE_TYPE_ID/digest/upload"
+```
+
+The upload also accepts raw bytes with `--data-binary @sample.csv`. Send the
+media type in `Content-Type` and a filename in
+`X-Digest-Options: {"filename":"sample.csv"}`.
+
+Use the returned file ID to download the bytes. The response includes the stored
+media type and the attachment filename.
+
+```bash
+curl -fsS -G -H "Authorization: Bearer $CENIT_TOKEN" \
+  --data-urlencode "id=$FILE_ID" -o downloaded.csv \
+  "$CENIT_URL/api/v3/setup/data_type/$FILE_TYPE_ID/digest/download"
+```
+
+## Manage an integration token
+
+Give each integration a dedicated, scoped OAuth grant in its tenant. In the UI,
+open the grant's **Tokens** action to issue, rotate, or revoke a token. An
+administrator can also issue a token by API using a credential with digest and
+update permissions on that grant.
+
+```bash
+curl -fsS -X POST -H "Authorization: Bearer $CENIT_ADMIN_TOKEN" \
+  -H 'Content-Type: application/json' --data '{"note":"Order importer"}' \
+  "$CENIT_URL/api/v3/cenit/oauth_access_grant/$GRANT_ID/digest/token"
+```
+
+Store the returned `access_token` immediately. It is shown once. The default
+lifetime is 30 days. Set `token_span` to a positive number of seconds, up to 365 days, to select
+another lifetime. Use `GET .../digest/tokens` to list IDs and expiration dates.
+For immediate replacement, include `rotates_id` in the issuance request.
+Cenit revokes the old token before returning the replacement. Queued and running
+ingestions check the token that submitted them and can stop if it is revoked.
+
+For a planned cutover, issue a separate token without `rotates_id`. Install it
+and verify that it can perform the integration's operations. Let ingestions
+submitted with the previous token reach a terminal state, then revoke it with
+`DELETE .../digest/token?id=TOKEN_ID`. Use a separate administrator credential
+to manage the integration's tokens.
+
+## Transfer collections and retry tasks
+
+- Export a readable collection with `GET /api/v3/setup/collection/{id}/digest/export`.
+  Submit the exported JSON to `POST /api/v3/setup/collection/import` in the
+  destination tenant. Inspect the review before applying the package with
+  `POST /api/v3/setup/pull_import/{task_id}/digest/pull`.
+- For a catalog package, call
+  `POST /api/v3/setup/cross_shared_collection/{id}/digest/pull` with
+  `{"pull_parameters":{}}` or the required installation parameters. Review the
+  task, then apply it with `POST /api/v3/setup/shared_collection_pull/{task_id}/digest/pull`.
+- To retry a task that supports retries, use
+  `POST /api/v3/setup/task/{id}/digest/retry` and follow the returned execution
+  receipt. A `409` indicates that Cenit cannot retry the task in its current
+  state. For ingestion, recover by confirmed record outcome.
+
 ## Submit a flow
 
 Call `POST /api/v3/setup/flow/{id}/digest` with a token allowed to run the flow. This example selects records by one order key. Use a flow configured for the intended selection and a test tenant.
