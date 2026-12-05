@@ -1,43 +1,27 @@
 ---
 sidebar_position: 1
+description: Choose how to model, transform, trigger, and verify a Cenit integration.
 ---
 
-# Workflow
+# Build an integration
 
-## Current menu includes
+Decide what each run should produce before creating a flow. For example, one catalog fetch should store the latest supplier records, or one completed order should send one shipment request.
 
-- Flows
-- Notification Flows
-- Data Events
-- Schedulers
-- Hooks
+## Choose the flow by its output
 
-## What workflow controls
+| Goal | Flow | Verify |
+| --- | --- | --- |
+| Store records from an external API | [Import flow](./import_flows.md) | The target type contains records from the HTTP response. |
+| Map a saved record into another schema | [Converter flow](./converter_flows.md) | The target fields match the expected values for one source record. |
+| Send an external request built from a record | [Export flow](./export_flows.md) | The destination receives the intended payload. |
+| Send an email when data matches a rule | [Notification flow](./notification_flows.md) | The test mailbox receives the intended message. |
 
-- Execution orchestration for import, conversion, and export.
-- Triggering strategy (event-driven or time-based).
-- Operational execution boundaries for business processes.
+## Define the input and trigger
 
-## Execution model
+Create or select the [document type](../data/document_types.md) that represents each stored record. Capture one realistic input and write down the expected output. Configure the [transformation](../transformations/transformations.md), then test it against that input.
 
-- Flows define the processing pipeline.
-- Data Events react to record lifecycle changes.
-- Schedulers trigger execution based on time rules.
-- Notification Flows handle communication-oriented scenarios.
-- Hooks provide integration trigger points and callback handling.
+Use a [hook](./hooks.md) to receive a payload an external service pushes to Cenit. Use a [data event](./data_events.md) when a record creation or change should start work. Use a [scheduler](./schedulers.md) when Cenit should fetch or synchronize on a time rule. Test the flow manually on a small selection before enabling unattended runs. [Configure a flow](./flows.md)
 
-## Start here
+## Check the result
 
-- [Flows](./flows.md)
-- [Import Flows](./import_flows.md)
-- [Converter Flows](./converter_flows.md)
-- [Export Flows](./export_flows.md)
-- [Data Events](./data_events.md)
-- [Schedulers](./schedulers.md)
-- [Notification Flows](./notification_flows.md)
-
-## Design guidance
-
-- Prefer explicit trigger design over ad-hoc manual runs.
-- Keep flow purpose narrow and composable.
-- Use monitors to validate execution behavior in production.
+Use [Monitors → Tasks](../monitors/tasks.md) to find the run. Compare the stored record or destination response with the expected output. Include an input that should fail or produce no action so you can verify how the configuration handles it. [Troubleshoot an integration](../monitors/troubleshoot.md)

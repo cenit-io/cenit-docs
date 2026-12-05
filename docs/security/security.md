@@ -4,31 +4,11 @@ sidebar_position: 1
 
 # Security
 
-## Current menu includes
+Cenit participates in two different authorization paths. Identify who calls whom before creating credentials.
 
-- Authorization Clients
-- Authorization Providers
-- Authorizations
-- Access Grant
-- OAuth 2.0 Scopes
+| Request direction | Where to start |
+| --- | --- |
+| An application calls Cenit API v3 | Give the caller a token with access to the tenant and intended operation. [API v3 authentication](../gateway/api_v3.md#authenticate) |
+| A Cenit flow calls an external OAuth API | Configure the provider, client, and authorization for the external service. [Authorization with OAuth 2.0](./authorization.md) |
 
-## Security model
-
-- Providers define auth server behavior and token endpoints.
-- Clients define app credentials and provider association.
-- Authorizations define runtime access configuration used by flows.
-- Access grants and scopes define delegated-access boundaries.
-
-## Related pages
-
-- [Authorization Concepts](./authorization_concepts.md)
-- [Authorization with OAuth 2.0](./authorization.md)
-- [Authorization Definition](./authorization_definition.md)
-- [Authorization Clients](./authorization_clients.md)
-- [Authorization Providers](./authorization_providers.md)
-
-## Design guidance
-
-- Keep credentials scoped to the minimum required resources.
-- Prefer explicit provider/client separation for maintainability.
-- Align scope definitions with integration least-privilege requirements.
+For inbound API requests, the user's permissions and the access token's scope both matter. For outbound requests, the external provider decides which operations its token can perform. [Authorization concepts](./authorization_concepts.md)

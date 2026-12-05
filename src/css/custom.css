@@ -1,85 +1,40 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #212121;
-  --ifm-color-primary-dark: #212121;
-  --ifm-color-primary-darker: #111111;
-  --ifm-color-primary-darkest: #000000;
-  --ifm-color-primary-light: #aeaeae;
-  --ifm-color-primary-lighter: #e0e0e0;
-  --ifm-color-primary-lightest: #ffffff;
+  --ifm-color-primary: #274baa;
+  --ifm-color-primary-dark: #214192;
+  --ifm-color-primary-darker: #1d3982;
+  --ifm-color-primary-darkest: #14285e;
+  --ifm-color-primary-light: #3058be;
+  --ifm-color-primary-lighter: #456ad0;
+  --ifm-color-primary-lightest: #6889e0;
   --ifm-code-font-size: 95%;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 html[data-theme='dark'] {
-  --ifm-color-primary: #212121;
-  --ifm-color-primary-dark: #212121;
-  --ifm-color-primary-darker: #111111;
-  --ifm-color-primary-darkest: #000000;
-  --ifm-color-primary-light: #aeaeae;
-  --ifm-color-primary-lighter: #e0e0e0;
-  --ifm-color-primary-lightest: #ffffff;
+  --ifm-color-primary: #a9bfff;
+  --ifm-color-primary-dark: #8faaff;
+  --ifm-color-primary-darker: #789bff;
+  --ifm-color-primary-darkest: #5077e1;
+  --ifm-color-primary-light: #bccdff;
+  --ifm-color-primary-lighter: #d0dcff;
+  --ifm-color-primary-lightest: #e2eaff;
 }
 
-
-.docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.1);
-  display: block;
-  margin: 0 calc(-1 * var(--ifm-pre-padding));
-  padding: 0 var(--ifm-pre-padding);
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-html[data-theme='dark'] .docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.3);
+.markdown > p,
+.markdown > ul,
+.markdown > ol {
+  line-height: 1.7;
 }
 
-/* Custom styles in dark mode */
-html[data-theme='dark'] .navbar__logo img{
-  filter: invert(1);
+.markdown table th {
+  text-align: left;
 }
 
-html[data-theme='dark'] .navbar__brand:hover,
-html[data-theme='dark'] .navbar__item.navbar__link:hover,
-html[data-theme='dark']  .navbar__link--active  {
-  color: var(--ifm-color-primary-light);
+.aa-DetachedSearchButtonPlaceholder {
+  color: var(--ifm-font-color-base);
 }
-
-html[data-theme='dark'] .hero--primary{
-  color: var(--ifm-color-primary-lighter);
-  background-color: var(--ifm-color-primary);
-}
-
-html[data-theme='dark'] .menu__link--active{
-  color: var(--ifm-color-primary-lightest);
-}
-
-html[data-theme='dark'] .pagination-nav__label{
-  color: var(--ifm-color-primary-light);
-}
-
-html[data-theme='dark'] .pagination-nav__link:hover {
-  border-color: var(--ifm-color-primary-lightest);
-}
-
-html[data-theme='dark'] .theme-doc-footer-edit-meta-row svg{
-  fill: var(--ifm-color-primary-light);
-}
-
-html[data-theme='dark'] .theme-doc-footer-edit-meta-row a{
-  color: var(--ifm-color-primary-light);
-}
-
-html[data-theme='dark'] .footer__link-item:hover {
-  color: var(--ifm-color-primary-light);
-}
-
-html[data-theme='dark'] a {
-  color: var(--ifm-color-primary-light);
-}
-

@@ -4,19 +4,8 @@ sidebar_position: 3
 
 # Snippets
 
-## Why snippets matter
+A snippet stores code that a supported resource can reference. Use it when a converter or template needs the same maintained code as another configuration. The calling resource still supplies its own input and determines how to handle the output.
 
-- Centralized code reuse
-- Cleaner maintenance across related integrations
-- Better separation of logic from resource configuration
+Before editing shared code, find the configurations that reference it. Test a representative input for each caller because a change to the snippet can affect more than one flow. When creating a new snippet, choose the code type expected by the calling resource.
 
-## Usage guidance
-
-- Keep snippet names domain-specific and discoverable.
-- Avoid circular dependencies across snippets.
-- Use snippets for shared utility logic, not one-off implementation details.
-
-## Related pages
-
-- [Algorithms](./algorithms.md)
-- [Transformations](../transformations/transformations.md)
+For named logic with its own input parameters, see [Algorithms](./algorithms.md). For examples of transformation inputs, see [Converters](../transformations/converters.md) and [Templates](../transformations/templates.md).

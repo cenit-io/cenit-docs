@@ -1,132 +1,55 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-test.describe('Navigation Validation', () => {
-    // Increase timeout for exhaustive crawl
-    test.setTimeout(180000);
+test('a new reader can follow the tutorial from the homepage to the API reference', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Follow the orders tutorial' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Normalize orders from three sources' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Verify the normalized orders' })).toBeVisible();
 
-    test('should navigate through ALL sidebar links', async ({ page }) => {
-        // Go to the home page
-        await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: 'API v3 reference', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'API v3' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Status codes' })).toBeVisible();
+});
 
-        // Click on the "Tutorial" link in the navbar
-        const tutorialLink = page.locator('.navbar').getByRole('link', { name: 'Tutorial' });
-        await tutorialLink.click();
-        await page.waitForLoadState('domcontentloaded');
+test('every sidebar document resolves under the published base path', async ({ page, request }) => {
+  await page.goto('./docs/intro');
+  const sidebar = page.locator('.theme-doc-sidebar-container');
+  await expect(sidebar).toBeVisible();
+  const collapsed = sidebar.getByRole('button', { expanded: false });
+  for (let opened = 0; opened < 20 && await collapsed.count() > 0; opened++) {
+    await collapsed.first().click();
+  }
+  await expect(collapsed).toHaveCount(0);
 
-        // Wait for the sidebar
-        const sidebar = page.locator('.theme-doc-sidebar-container');
-        await expect(sidebar).toBeVisible();
+  const base = new URL('../', page.url());
+  const urls = await sidebar.locator('a[href]').evaluateAll(links =>
+    [...new Set(links.map(link => (link as HTMLAnchorElement).href).filter(url => !url.includes('#')))],
+  );
 
-        // Recursive function to expand all collapsed categories
-        async function expandAllCategories() {
-            let maxRetries = 50;
-            while (maxRetries > 0) {
-                const collapsedToggles = page.locator('li.menu__list-item--collapsed > .menu__list-item-collapsible > a.menu__link--sublist');
-                const count = await collapsedToggles.count();
-                if (count === 0) break;
+  expect(urls.length).toBeGreaterThan(60);
+  for (const url of urls) {
+    expect(url).toContain(new URL('docs/', base).href);
+    const response = await request.get(url);
+    expect(response.ok(), url).toBeTruthy();
+    expect(await response.text(), url).toContain('theme-doc-markdown');
+  }
+});
 
-                console.log(`Remaining collapsed items: ${count}. Expanding next...`);
+test('the homepage and mobile sidebar fit a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await expect(page.getByRole('link', { name: 'Follow the orders tutorial' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-                // Always try to click the first one that is currently visible/attached
-                try {
-                    const toggle = collapsedToggles.first();
-                    await toggle.scrollIntoViewIfNeeded();
-                    await toggle.click({ timeout: 5000 });
-                    // Wait for the transition to finish and children to appear
-                    await page.waitForTimeout(400);
-                } catch (e) {
-                    console.log('Expansion click failed, retrying pass...');
-                    await page.waitForTimeout(500);
-                }
-                maxRetries--;
-            }
-        }
+  await page.getByRole('link', { name: 'Follow the orders tutorial' }).click();
+  await page.getByRole('button', { name: 'Toggle navigation bar' }).click();
+  await expect(page.getByRole('button', { name: 'Back to main menu' })).toBeVisible();
+});
 
-        console.log('Starting sidebar expansion...');
-        await expandAllCategories();
-        console.log('Expansion complete.');
-
-        // Now gather all links
-        const sidebarLinks = page.locator('.theme-doc-sidebar-container a.menu__link');
-        const linksCount = await sidebarLinks.count();
-
-        console.log(`Found ${linksCount} total links in the fully expanded sidebar.`);
-
-        const urls: Set<string> = new Set();
-        for (let i = 0; i < linksCount; i++) {
-            const href = await sidebarLinks.nth(i).getAttribute('href');
-            if (href && !href.startsWith('http') && !href.startsWith('#') && href !== '#') {
-                const absoluteUrl = new URL(href, page.url()).toString();
-                urls.add(absoluteUrl);
-            }
-        }
-
-        console.log(`Extracted ${urls.size} unique internal documentation URLs to validate.`);
-
-        // Ensure we found the expected substantial number of links (~40-60 based on sidebars.js)
-        expect(urls.size).toBeGreaterThan(30);
-
-        // Visit each unique URL
-        const urlList = Array.from(urls);
-        for (const url of urlList) {
-            console.log(`Verifying: ${url}`);
-            try {
-                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-                expect(response?.status()).toBe(200);
-
-                const mainContent = page.locator('main');
-                await expect(mainContent).toBeVisible();
-
-                const pageNotFound = page.locator('h1:has-text("Page Not Found")');
-                await expect(pageNotFound).not.toBeVisible();
-            } catch (error) {
-                console.error(`Failed to verify ${url}:`, error);
-                throw error;
-            }
-        }
-
-        console.log('All links verified successfully!');
-    });
-
-    test('navbar and footer links should be functional', async ({ page }) => {
-        await page.goto('/');
-        await expect(page.locator('.navbar')).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Tutorial' }).first()).toBeVisible();
-
-        const footer = page.locator('footer');
-        if (await footer.isVisible()) {
-            const links = await footer.locator('a').count();
-            expect(links).toBeGreaterThan(0);
-        }
-    });
-
-    test('home page feature links should be functional', async ({ page }) => {
-        await page.goto('/');
-
-        // Find all feature items (we wrap the link inside the col)
-        // Actually, in the code I wrapped SVG/H3 in Link
-        const featureLinks = page.locator('a[class*="featureLink"]');
-        const count = await featureLinks.count();
-        expect(count).toBe(9);
-
-        for (let i = 0; i < count; i++) {
-            const link = featureLinks.nth(i);
-            const href = await link.getAttribute('href');
-            const title = await link.locator('h3').textContent();
-
-            console.log(`Checking feature link: ${title} -> ${href}`);
-            expect(href).toBeTruthy();
-
-            // Basic verify: check href starts with /docs or external link
-            if (href.startsWith('/docs')) {
-                // Ensure it's not a broken link placeholder
-                expect(href).not.toContain('broken');
-                expect(await link.getAttribute('target')).toBeNull();
-            } else {
-                expect(href).toContain('github.com');
-                expect(await link.getAttribute('target')).toBe('_blank');
-                expect(await link.getAttribute('rel')).toContain('noopener');
-            }
-        }
-    });
+test('search opens the troubleshooting guide from the generated index', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: /Search/ }).click();
+  await page.getByPlaceholder('Search...').fill('Troubleshoot an integration');
+  await page.getByRole('option').filter({ hasText: 'Troubleshoot an integration' }).first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Troubleshoot an integration' })).toBeVisible();
 });

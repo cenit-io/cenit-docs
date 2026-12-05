@@ -4,25 +4,12 @@ sidebar_position: 1
 
 # Data
 
-## Current menu includes
+Choose a data type based on what a consumer needs from the stored record.
 
-- Document Types
-- File Types
+| If the consumer needs to | Use |
+| --- | --- |
+| Query fields such as order ID, SKU, or quantity | A [document type](./document_types.md) with a JSON Schema. |
+| Retrieve a file or retain its original bytes | A [file type](./file_types.md) for the stored payload. |
+| Retain an incoming file and query its contents | A file type for the input and a document type for extracted records. |
 
-## Conceptual role
-
-- Document Types represent structured business records.
-- File Types represent binary/file-backed payloads.
-
-These types are the contract used by workflows, transformations, and compute logic.
-
-## Related pages
-
-- [Document Types](./document_types.md)
-- [File Types](./file_types.md)
-
-## Design guidance
-
-- Model stable business entities as document types.
-- Keep source and destination models separated when schemas diverge.
-- Use file types for payloads that are not naturally JSON records.
+Give each source its own type when its payload has a distinct format or contract. Map into a shared destination type when downstream users need one shape for querying. [Orders tutorial](../basic_integration.md)

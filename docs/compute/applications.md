@@ -4,26 +4,10 @@ sidebar_position: 4
 
 # Applications
 
-## Application model
+A Cenit application groups HTTP actions and their shared configuration. Each action declares a method, a path, and the algorithm that handles a matching request.
 
-- Base path (slug/identifier)
-- Action list
-- Action-to-algorithm mapping
-- Request/response handling strategy
+For example, an application can define a `GET` action with path `/orders/:order_id`. The matching order ID becomes a named path parameter. The action passes the request path and parameters to the algorithm. Look up the record within the application's tenant and return only the fields the caller needs.
 
-## Typical use cases
+## Verify an action
 
-- Public integration endpoints
-- Internal automation entrypoints
-- Connector-facing action handlers
-
-## Design guidance
-
-- Keep action names explicit and operation-oriented.
-- Validate request shape before calling algorithm logic.
-- Standardize response envelopes for maintainability.
-
-## Related pages
-
-- [Algorithms](./algorithms.md)
-- [Gateway](../gateway/gateway.md)
+Set the application's authentication method and test with a permitted caller. Send one request for an existing ID and another for a missing ID. Check the result and the status from the application in both cases. Keep access checks scoped to the resources the action needs. [Algorithms](./algorithms.md)

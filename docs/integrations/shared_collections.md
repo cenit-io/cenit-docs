@@ -4,14 +4,8 @@ sidebar_position: 3
 
 # Shared Collections
 
-## Typical workflow
+A shared collection lets another tenant install published integration resources. Treat each version as a package with an expected input and output.
 
-1. Build and validate integration assets in a source tenant.
-2. Share as a curated collection.
-3. Consume and extend in destination tenants as allowed.
+In the source tenant, verify the [collection](./collections.md) and share it with the intended visibility. Include the purpose, prerequisites, and required parameters in its description. In the destination tenant, open **Integrations → Shared Collections**, locate the intended version, and supply the tenant's parameter values when prompted.
 
-## Governance guidance
-
-- Share only stable and documented assets.
-- Version significant schema/contract changes.
-- Define ownership and release responsibility before sharing.
+After installation, confirm the expected flow, data type, and connection exist in the destination. Run one fixture before enabling events or schedules. If installation runs asynchronously, track its task before testing the flow.

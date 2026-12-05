@@ -1,9 +1,10 @@
 ---
 sidebar_position: 4
+description: Find the tenant and sign-in URL for an existing Cenit instance.
 ---
 
-# Sign in to Cenit Cloud
+# Sign in to an existing instance
 
-Open [Cenit Cloud](https://web.cenit.io/) and sign in with your account. If registration is available and you create an account, follow the confirmation instructions shown during sign-up. If your organization has already set up a tenant, use the account invited to that tenant.
+Get the UI URL and an account from the person who operates your Cenit instance. Ask which [tenant](./administration/tenants.md) contains the integration you need. Its data types, flows, and tasks appear in that tenant after you sign in.
 
-After signing in, open the intended [tenant](./administration/tenants.md). To try Cenit with the local evaluation account, follow the [Docker Compose quickstart](./installation/installation.md).
+The original Cenit Cloud service is described in the [archived service notice](./terms.md). For a new evaluation environment, follow the [Docker Compose quickstart](./installation/installation.md).

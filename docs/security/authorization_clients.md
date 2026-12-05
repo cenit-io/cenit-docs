@@ -4,19 +4,6 @@ sidebar_position: 4
 
 # Authorization Clients
 
-## Typical fields
+An authorization client identifies your application at a provider. Copy the client ID and, when required, the client secret from the application registration in the external service. Select the matching [provider](./authorization_providers.md).
 
-- Identifier (client id)
-- Secret (client secret)
-- Provider reference
-
-## Design guidance
-
-- Keep one client per integration application boundary.
-- Rotate secrets with environment-specific controls.
-- Avoid sharing clients across unrelated domains.
-
-## Related pages
-
-- [Authorization Providers](./authorization_providers.md)
-- [Authorization Definition](./authorization_definition.md)
+Keep sandbox and production registrations separate when the provider gives them different credentials or redirect URLs. After creating the client, use it in an [authorization definition](./authorization_definition.md) and verify one permitted operation against the intended environment.

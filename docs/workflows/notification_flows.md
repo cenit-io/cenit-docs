@@ -4,19 +4,9 @@ sidebar_position: 8
 
 # Notification Flows
 
-## Core components
+Use a notification flow when a change in a record should produce a message. For example, send an email to a support mailbox when an order needs manual review.
 
-- Trigger events
-- Template or converter that produces the configured email message type
-- Email channel / SMTP resources
-
-## Typical use cases
-
-- Send operational alerts when records match business conditions.
-- Notify downstream stakeholders on critical integration events.
-
-## Design guidance
-
-- Keep notification payloads concise and actionable.
-- Separate notification rules from core data-processing flows.
-- Avoid high-volume triggers without throttling strategy.
+1. Set up a [data event](./data_events.md) on the order type and verify the matching change.
+2. Select a template or converter that produces the configured email message type. Check the recipient, sender, subject, and body with a representative order.
+3. Bind the [email channel](../gateway/email_channels.md) and use a test mailbox for the first run.
+4. Make the sample order match the same event and confirm delivery. Read the task and any associated system notifications if the message does not arrive.

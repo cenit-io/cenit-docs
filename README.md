@@ -1,33 +1,42 @@
 # Cenit documentation
 
-Source for [docs.cenit.io](https://docs.cenit.io/), built with Docusaurus 3. The site's guides cover local installation, data types, workflows, API v3, and operations.
+Source for the [Cenit documentation on GitHub Pages](https://cenit-io.github.io/cenit-docs/), built with Docusaurus 3.
 
 ## Develop locally
 
-Use Node.js 20 or later and npm. Install the locked dependencies and start the site:
+Use Node.js 20.18.1 or later and npm.
 
 ```bash
 npm ci
 npm start
 ```
 
-Open [http://localhost:3114](http://localhost:3114).
+Open [http://localhost:3114/cenit-docs/](http://localhost:3114/cenit-docs/). The local site uses the same base path as GitHub Pages.
 
 ## Verify changes
 
 ```bash
-npm run build
 npx playwright install chromium
 npm test
 ```
 
-The build checks internal links. The browser suite covers the homepage, navigation, and documentation routes. Use `npm run serve` to preview the production build on port 3114.
+The browser suite builds and serves the site, checks the tutorial and sidebar routes, and exercises mobile navigation and the generated search index. Run `npm run build` for a compile-only check. Serve that build with `npm run serve` when reviewing search results or the final layout.
 
-## Maintain the guides
+## Write for the reader
 
-- Edit content in [docs](docs/). Update [sidebars.js](sidebars.js) when adding a page to navigation.
-- Use relative Markdown links for documentation pages. Preserve existing page paths when reorganizing content.
-- Ground examples in the [backend](https://github.com/cenit-io/cenit) and match menu instructions to the [UI](https://github.com/cenit-io/ui). State the required image tag, source revision, or enabled app if availability varies.
-- Record the revisions and checks for broad updates in the [documentation audit](AUDIT.md).
+The primary reader is an integration developer who knows HTTP and JSON and is new to Cenit. Operators and API consumers have direct links to their tasks.
 
-Site settings are in [docusaurus.config.js](docusaurus.config.js). If your publishing environment uses Docusaurus to publish to GitHub Pages, run `USE_SSH=true npm run deploy` with an authorized account.
+| Page type | What to include |
+| --- | --- |
+| Tutorial | One outcome, prerequisites, ordered steps, expected output, and how to stop or clean up. |
+| Task guide | The decision or operation, inputs, steps, and a way to verify the result. |
+| Explanation | Why Cenit models or runs the integration this way and how its parts relate. |
+| Reference | Exact names, routes, fields, constraints, and concise examples. |
+
+Group content by reader intent in [sidebars.js](sidebars.js). Preserve published paths and use relative links between documents. Check UI labels against the [UI source](https://github.com/cenit-io/ui). For examples, record the [backend revision](https://github.com/cenit-io/cenit), required images, expected result, and any verification limits in [AUDIT.md](AUDIT.md).
+
+This workflow adapts the audience, first tutorial, and source baseline practices from [scaffold-docs](https://github.com/dbreunig/scaffold-docs-skill) and the separation of documentation types from [Diátaxis](https://diataxis.fr/).
+
+## Publish to GitHub Pages
+
+GitHub Pages serves the generated site from the root of the `gh-pages` branch. Verify the production build before publishing. With authorized GitHub SSH access, `USE_SSH=true npm run deploy` builds and publishes the current source checkout.
